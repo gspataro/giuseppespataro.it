@@ -1,35 +1,102 @@
-<nav>
-    <!-- WRAPPER -->
-    <ul class="flex flex-col gap-xs tablet-h:flex-row tablet-h:gap-xs desktop:gap-sm">
-        <li class="w-full bg-thunder-lightest h-px tablet-h:hidden">
-        </li>
-        {%for id, item in items%}
-            <!-- ITEM -->
-            <li class="font-normal uppercase text-[24px] font-oswald tablet-h:text-[22px]">
-                <a href="{{item.url}}" class="
-                    relative
-                    block
+{%from './components/icon.twig' import icon%}
+
+{% set items = {
+    'about': {
+        'label': 'Chi sono',
+        'url': url('about')
+    },
+    'projects': {
+        'label': 'Progetti',
+        'url': url('projects.page-1')
+    },
+    'blog': {
+        'label': 'Blog',
+        'url': url('blog.page-1')
+    }
+} %}
+
+<nav class="flex gap-xs group/navigation tablet-h:gap-md">
+
+    {# Sound icon #}
+    <a href="#" class="
+        bg-ivory-200
+        h-12
+        w-12
+        aspect-square
+        rounded-full
+        flex
+        items-center
+        justify-center
+        text-thunder-900
+        no-underline">
+        {{ icon('sound', 24, 24, 'Disattiva audio') }}
+    </a>
+    {# / Sound Icon #}
+
+    {# Hamburger Icon #}
+    <a href="#" class="
+        bg-ivory-200
+        h-12
+        w-12
+        aspect-square
+        rounded-full
+        flex
+        items-center
+        justify-center
+        text-thunder-900
+        no-underline
+        desktop-nav:hidden">
+        {{ icon('dots', 32, 32, 'Apri menu', {
+            'class': 'group-data-open/navigation:rotate-90'
+        }) }}
+    </a>
+    {# / Hamburger Icon #}
+
+    {# Hamburger Menu #}
+    <div class="hidden group-data-open/navigation:block desktop-nav:contents">
+        {# Main Navigation #}
+        <ul class="
+            bg-ivory-200
+            px-sm
+            py-2xs
+            flex
+            gap-md
+            rounded-4xl">
+            {% for id, item in items %}
+                <li>
+                    <a href="{{ item.url }}" {% if page.id === id%}data-active="true"{% endif %} class="
+                    rounded-4xl
+                    py-3xs
+                    -my-3xs
+                    px-xs
+                    -mx-xs
+                    text-thunder-900
+                    uppercase
                     no-underline
-                    text-inherit
-                    laptop-sm:after:absolute
-                    laptop-sm:after:top-0
-                    laptop-sm:after:-left-[4px]
-                    laptop-sm:after:bg-thunder-darkest
-                    laptop-sm:after:w-[2px]
-                    laptop-sm:after:h-full
-                    laptop-sm:after:scale-y-0
-                    laptop-sm:after:transition-all
-                    laptop-sm:after:duration-300
-                    laptop-sm:hover:after:scale-y-100
-                    laptop-sm:hover:after:h-full
-                    laptop-sm:group-data-[style=fortepiano]/body:after:bg-ivory-lightest">
-                    {{item.label}}
-                </a>
-            </li>
-            <li class="w-full bg-thunder-lightest h-px tablet-h:hidden">
-            </li>
-            <!-- END ITEM -->
-        {%endfor%}
-    </ul>
-    <!-- END WRAPPER -->
+                    text-nowrap
+                    data-active:bg-brass-100
+                    data-active:hover:bg-brass-100
+                    laptop-sm:hover:bg-ivory-400">
+                        {{ item.label }}
+                    </a>
+                </li>
+            {% endfor %}
+        </ul>
+        {# / Main Navigation #}
+
+        {# Contacts CTA #}
+        <a href="{{ url('contattami') }}" class="
+        bg-thunder-800
+        px-sm
+        py-2xs
+        rounded-4xl
+        text-ivory-100
+        uppercase
+        no-underline
+        hover:bg-thunder-700">
+            Scrivimi
+        </a>
+        {# / Contacts CTA #}
+    </div>
+    {# / Hamburger Menu #}
 </nav>

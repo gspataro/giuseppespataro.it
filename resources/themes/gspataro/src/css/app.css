@@ -1,12 +1,15 @@
 @import 'tailwindcss';
-@import './fonts';
 @import './highlight-light-lite';
 @import 'swiper/css';
+
+@import './fonts';
+@import './colors';
+@import './spacers';
 
 @theme {
 
     /**
-     * Colors
+     * Colors @todo Remove this old colors
      */
 
     --color-thunder-lightest: #656465;
@@ -42,17 +45,10 @@
     --color-stiletto-darkest: #6C2220;
 
     /**
-     * Font families
+     * Font configs
      */
 
-    --font-roboto: 'Roboto', Sans-Serif, Arial;
-    --font-geist: 'Geist', Sans-Serif, Arial;
-    --font-oswald: 'Oswald', Sans-Serif, Arial;
     --font-sans: var(--font-geist);
-
-    /**
-     * Font size
-     */
 
     --text-base: 1.125rem;
 
@@ -83,25 +79,13 @@
      * Breakpoints
      */
 
-    --breakpoint-tablet-v: 744px;
-    --breakpoint-tablet-h: 992px;
+    --breakpoint-tablet-v: 768px;
+    --breakpoint-tablet-h: 1024px;
     --breakpoint-laptop-sm: 1280px;
     --breakpoint-laptop-lg: 1440px;
     --breakpoint-desktop: 1920px;
 
-    --spacing-5xs: 4px;
-    --spacing-4xs: 6px;
-    --spacing-3xs: 12px;
-    --spacing-2xs: 16px;
-    --spacing-xs: 22px;
-    --spacing-sm: 32px;
-    --spacing-md: 44px;
-    --spacing-lg: 56px;
-    --spacing-xl: 72px;
-    --spacing-2xl: 98px;
-    --spacing-3xl: 130px;
-    --spacing-4xl: 160px;
-    --spacing-5xl: 180px;
+    --breakpoint-desktop-nav: theme(--breakpoint-tablet-v);
 
     /**
      * Animations
@@ -173,7 +157,7 @@
         @apply
             bg-ivory-lightest
             text-thunder-darkest
-            font-roboto;
+            font-geist;
 
         &.hamburger-open {
             @apply

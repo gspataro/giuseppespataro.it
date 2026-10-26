@@ -1,4 +1,10 @@
 {%from './components/icon.twig' import icon%}
+
+{% set page = {
+    "title": "Chi sono",
+    "id": "about"
+} %}
+
 {%extends "./layout/default.twig"%}
 {%block main%}
         <section class="bg-thunder-darker rounded-3xl flex flex-col-reverse text-ivory-lightest/80 mb-3xl tablet-h:flex-row tablet-h:justify-between tablet-h:items-stretch">

@@ -1,0 +1,15 @@
+@theme {
+    --spacing-5xs: 0.125rem;
+    --spacing-4xs: 0.25rem;
+    --spacing-3xs: 0.5rem;
+    --spacing-2xs: 0.75rem;
+    --spacing-xs: 1rem;
+    --spacing-sm: 1.5rem;
+    --spacing-md: 2rem;
+    --spacing-lg: 2.5rem;
+    --spacing-xl: 3rem;
+    --spacing-2xl: 4rem;
+    --spacing-3xl: 5rem;
+    --spacing-4xl: 6rem;
+    --spacing-5xl: 8rem;
+}
