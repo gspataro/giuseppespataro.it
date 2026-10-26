@@ -15,7 +15,7 @@
     }
 } %}
 
-<nav class="flex gap-xs group/navigation tablet-h:gap-md">
+<nav class="flex gap-xs group/navigation tablet-h:gap-md" data-open>
 
     {# Sound icon #}
     <a href="#" class="
@@ -53,30 +53,58 @@
     {# / Hamburger Icon #}
 
     {# Hamburger Menu #}
-    <div class="hidden group-data-open/navigation:block desktop-nav:contents">
+    <div class="
+        hidden
+        bg-thunder-900
+        absolute
+        top-full
+        left-0
+        right-0
+        h-screen
+        z-10
+        flex-col
+        gap-xs
+        px-xs
+        group-data-open/navigation:flex
+        desktop-nav:contents
+        desktop-nav:group-data-open/navigation:contents
+        desktop-nav:static
+        desktop-nav:bg-transparent
+        desktop-nav:h-auto
+        desktop-nav:p-0
+        ">
         {# Main Navigation #}
         <ul class="
             bg-ivory-200
-            px-sm
-            py-2xs
+            w-full
+            p-sm
             flex
+            flex-col
             gap-md
-            rounded-4xl">
+            rounded-2xl
+            desktop-nav:w-auto
+            desktop-nav:flex-row
+            desktop-nav:py-2xs
+            desktop-nav:rounded-full">
             {% for id, item in items %}
                 <li>
                     <a href="{{ item.url }}" {% if page.id === id%}data-active="true"{% endif %} class="
-                    rounded-4xl
-                    py-3xs
-                    -my-3xs
-                    px-xs
-                    -mx-xs
-                    text-thunder-900
-                    uppercase
-                    no-underline
-                    text-nowrap
-                    data-active:bg-brass-100
-                    data-active:hover:bg-brass-100
-                    laptop-sm:hover:bg-ivory-400">
+                        block
+                        w-[inherit]
+                        rounded-xl
+                        py-3xs
+                        -my-3xs
+                        px-xs
+                        -mx-xs
+                        text-thunder-900
+                        uppercase
+                        no-underline
+                        text-nowrap
+                        data-active:bg-brass-100
+                        data-active:hover:bg-brass-100
+                        laptop-sm:hover:bg-ivory-400
+                        desktop-nav:w-fit
+                        desktop-nav:rounded-full">
                         {{ item.label }}
                     </a>
                 </li>
@@ -88,12 +116,14 @@
         <a href="{{ url('contattami') }}" class="
         bg-thunder-800
         px-sm
-        py-2xs
-        rounded-4xl
+        py-xs
+        rounded-2xl
         text-ivory-100
         uppercase
         no-underline
-        hover:bg-thunder-700">
+        hover:bg-thunder-700
+        desktop-nav:py-2xs
+        desktop-nav:rounded-full">
             Scrivimi
         </a>
         {# / Contacts CTA #}
