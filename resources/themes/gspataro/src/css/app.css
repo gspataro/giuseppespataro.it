@@ -121,6 +121,8 @@
 
     :root {
         --header-height: calc(var(--spacing) * 20);
+
+        --bg-pattern-dark: url("../images/pattern-dark.svg");
     }
 
     /**

@@ -1,6 +1,6 @@
 {
   "src/css/app.css": {
-    "file": "app-D2ntrqnw.css",
+    "file": "app-l5dy9Khp.css",
     "src": "src/css/app.css",
     "isEntry": true
   },
@@ -111,6 +111,10 @@
   "src/fonts/Oswald/Oswald-SemiBold.woff2": {
     "file": "Oswald-SemiBold-B7ew35xY.woff2",
     "src": "src/fonts/Oswald/Oswald-SemiBold.woff2"
+  },
+  "src/images/pattern-dark.svg": {
+    "file": "pattern-dark-BToooDR2.svg",
+    "src": "src/images/pattern-dark.svg"
   },
   "src/js/app.js": {
     "file": "app-B7b-y3uq.js",
