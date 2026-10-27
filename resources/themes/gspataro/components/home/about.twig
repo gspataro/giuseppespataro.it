@@ -1,52 +1,36 @@
-{%embed './components/home/section.twig' with {
-    'label': 'Chi sono',
-    'prev_text': 'Benvenuto',
-    'next_text': 'Blog',
-    'style': 'fortepiano',
-    'id': 'chi-sono'
-}%}
-    {%block content%}
-        <div class="laptop-sm:flex-1 laptop-sm:h-full laptop-sm:flex laptop-sm:items-center">
-            <div class="flex flex-col-reverse gap-sm text-ivory-lightest/80 laptop-sm:flex-row laptop-sm:justify-between laptop-sm:items-stretch">
-                <div class="prose">
-                    <h3 class="mb-3xs text-ivory-lightest">
-                        Mi occupo di <span class="text-brass">musica</span>,<br>
-                        <span class="text-brass">didattica</span> e <span class="text-brass">sviluppo web</span>
-                    </h3>
-                    <p class="text-h5 text-ivory-lightest/80 mb-sm">
-                        Tre ambiti diversi, che condividono lo stesso approccio
-                    </p>
-                    <ul class="flex flex-col p-0 gap-xs">
-                        <li class="flex gap-3xs">
-                            <div class="text-h4 leading-[1.2]">1.</div>
-                            <div>
-                                <h4 class="mb-4xs text-ivory-lightest">Progettare</h4>
-                                <p>Definire la struttura e l’idea di base</p>
-                            </div>
-                        </li>
-                        <li class="flex gap-3xs">
-                            <div class="text-h4 leading-[1.2]">2.</div>
-                            <div>
-                                <h4 class="mb-4xs text-ivory-lightest">Lavorare sui dettagli</h4>
-                                <p>Curare ogni aspetto, dalle note agli elementi digitali</p>
-                            </div>
-                        </li>
-                        <li class="flex gap-3xs">
-                            <div class="text-h4 leading-[1.2]">3.</div>
-                            <div>
-                                <h4 class="mb-4xs text-ivory-lightest">Migliorare nel tempo</h4>
-                                <p>Analizzare, testare e affinare continuamente metodi e strategie</p>
-                            </div>
-                        </li>
-                    </ul>
-                </div>
-                <figure aria-label="Foto di Giuseppe Spataro" class="h-inherit min-h-70 tablet-v:max-h-120 tablet-h:max-h-70 laptop-sm:max-h-full laptop-sm:max-w-2/5">
-                    {{image('/home-photo.jpg', 'medium', {
-                        'class': 'aspect-square object-center object-cover w-full h-full max-h-[inherit] rounded-xl tablet-h:rounded-3xl',
-                        'alt': 'Uomo dal sorriso accennato con capelli e barba scuri che indossa una camicia azzurra e una cravatta blu su uno sfondo bianco'
-                    })}}
-                </figure>
+<section>
+    <div class="container">
+        <div class="bg-thunder-900 -mx-3xs rounded-4xl px-3xs py-3xl text-ivory-100 tablet-v:-mx-sm tablet-v:px-3xl">
+            <ul class="bg-thunder-800 py-2xs px-3xs mb-xl w-fit mx-auto rounded-full flex items-center peer">
+                <li>
+                    <label for="home-about-pianist" class="px-xs py-3xs rounded-full text-ivory-100 has-checked:bg-stiletto-500">
+                        PIANISTA
+                        <input type="radio" name="home-about" id="home-about-pianist" class="hidden" checked>
+                    </label>
+                </li>
+                <li>
+                    <label for="home-about-dev" class="px-xs py-3xs rounded-full text-ivory-100 has-checked:bg-brass-400 has-checked:text-brass-900">
+                        DEVELOPER
+                        <input type="radio" name="home-about" class="hidden" id="home-about-dev">
+                    </label>
+                </li>
+            </ul>
+            <div class="hidden peer-has-[#home-about-pianist:checked]:block text-center">
+                <p class="text-h4 text-ivory-800 mb-md">
+                    Mi occupo di <span class="text-ivory-100">eventi</span>, <span class="text-ivory-100">accompagnamento</span> e <span class="text-ivory-100">insegnamento</span>.
+                </p>
+                <a href="#" class="btn">
+                    SCOPRI DI PIÙ
+                </a>
+            </div>
+            <div class="hidden peer-has-[#home-about-dev:checked]:block text-center">
+                <p class="text-h4 text-ivory-800 mb-md">
+                    Progetto e curo <span class="text-ivory-100">siti web per musicisti</span>, dalla <span class="text-ivory-100">realizzazione</span> all'<span class="text-ivory-100">aggiornamento</span> dei contenuti nel tempo.
+                </p>
+                <a href="#" class="btn">
+                    SCOPRI DI PIÙ
+                </a>
             </div>
         </div>
-    {%endblock%}
-{%endembed%}
+    </div>
+</section>
