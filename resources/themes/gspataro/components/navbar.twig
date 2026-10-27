@@ -75,39 +75,46 @@
         desktop-nav:p-0
         ">
         {# Main Navigation #}
-        <ul class="
+        <ul id="navbar-main" class="
             bg-ivory-200
             w-full
-            p-sm
+            p-2xs
             flex
             flex-col
-            gap-md
             rounded-2xl
             desktop-nav:w-auto
             desktop-nav:flex-row
-            desktop-nav:py-2xs
+            desktop-nav:items-center
+            desktop-nav:p-4xs
             desktop-nav:rounded-full">
             {% for id, item in items %}
                 <li>
                     <a href="{{ item.url }}" {% if page.id === id%}data-active="true"{% endif %} class="
                         block
+                        relative
+                        z-0
                         w-[inherit]
                         rounded-xl
-                        py-xs
-                        -my-xs
-                        px-xs
-                        -mx-xs
+                        p-xs
                         text-thunder-900
                         uppercase
                         no-underline
                         text-nowrap
-                        data-active:bg-brass-100
-                        data-active:hover:bg-brass-100
-                        laptop-sm:hover:bg-ivory-400
+                        laptop-sm:after:block
+                        laptop-sm:after:absolute
+                        laptop-sm:after:bg-ivory-400
+                        laptop-sm:after:inset-0
+                        laptop-sm:after:rounded-full
+                        laptop-sm:after:scale-80
+                        laptop-sm:after:transition-all
+                        laptop-sm:after:duration-200
+                        laptop-sm:after:opacity-0
+                        laptop-sm:after:-z-10
+                        laptop-sm:hover:after:scale-100
+                        laptop-sm:hover:after:opacity-100
                         desktop-nav:w-fit
                         desktop-nav:rounded-full
-                        desktop-nav:py-3xs
-                        desktop-nav:-my-3xs">
+                        desktop-nav:py-3xs">
                         {{ item.label }}
                     </a>
                 </li>
