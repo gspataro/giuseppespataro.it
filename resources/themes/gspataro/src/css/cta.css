@@ -1,0 +1,76 @@
+@layer components {
+
+    .cta {
+        @apply
+        relative
+        inline-flex
+        items-center
+        gap-4xs
+        pt-4xs
+        pr-3xs
+        pb-4xs
+        pl-0
+        text-thunder-darkest
+        font-medium
+        no-underline
+        before:bg-current
+        before:block
+        before:h-[2px]
+        before:absolute
+        before:bottom-0
+        before:left-0
+        before:transition-all
+        before:duration-200
+        before:scale-x-0
+        before:origin-top-left
+        after:bg-current
+        after:inline-block
+        after:w-[1em]
+        after:h-[1em]
+        after:transition-all
+        after:duration-200
+        hover:before:scale-x-100
+        hover:after:ml-1.25
+        hover:after:-mr-1.25;
+
+        &::after {
+            --svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath fill='%23000' d='m184.49 136.49l-80 80a12 12 0 0 1-17-17L159 128L87.51 56.49a12 12 0 1 1 17-17l80 80a12 12 0 0 1-.02 17'/%3E%3C/svg%3E");
+
+            -webkit-mask-image: var(--svg);
+            mask-image: var(--svg);
+            -webkit-mask-repeat: no-repeat;
+            mask-repeat: no-repeat;
+            -webkit-mask-size: 100% 100%;
+            mask-size: 100% 100%;
+        }
+
+        &::before {
+            width: calc(100% - (var(--spacing-4xs) + 1em + (var(--spacing-3xs))));
+        }
+
+        &.cta-inverted {
+            @apply
+            after:rotate-180
+            after:-order-1
+            before:left-[calc(var(--spacing-4xs)+1em)]
+            before:origin-bottom-right
+            hover:after:mr-1.25
+            hover:after:-ml-1.25;
+        }
+
+        &.cta-expand {
+            @apply
+            after:rotate-90
+            hover:after:mr-0
+            hover:after:ml-0
+            data-expanded:after:-rotate-90;
+        }
+
+        &.cta-inline {
+            @apply
+            font-normal
+            p-0
+            before:w-[calc(100%-(var(--spacing-4xs)+1em))];
+        }
+    }
+}
