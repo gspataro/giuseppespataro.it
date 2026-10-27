@@ -5,6 +5,7 @@
 @import './fonts';
 @import './colors';
 @import './spacers';
+@import './button';
 
 @theme {
 
@@ -282,52 +283,6 @@
                     bg-white
                     scale-60;
             }
-    }
-
-    /**
-     * Buttons
-     */
-
-    .btn {
-        @apply
-            inline-flex
-            items-center
-            gap-4xs
-            py-4xs
-            px-3xs
-            border-2
-            border-solid
-            border-current
-            rounded-xl
-            text-thunder-darkest
-            font-medium
-            no-underline
-            after:inline-block
-            after:bg-current
-            after:w-[1em]
-            after:h-[1em]
-            after:transition-all
-            after:duration-200
-            hover:after:ml-[5px]
-            hover:after:-mr-[5px];
-
-        &::after {
-            --svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath fill='%23000' d='m184.49 136.49l-80 80a12 12 0 0 1-17-17L159 128L87.51 56.49a12 12 0 1 1 17-17l80 80a12 12 0 0 1-.02 17'/%3E%3C/svg%3E");
-
-            -webkit-mask-image: var(--svg);
-            mask-image: var(--svg);
-            -webkit-mask-repeat: no-repeat;
-            mask-repeat: no-repeat;
-            -webkit-mask-size: 100% 100%;
-            mask-size: 100% 100%;
-        }
-
-        &.btn-lg {
-            @apply
-                text-[1.2rem]
-                py-3xs
-                px-xs;
-        }
     }
 
     /**
