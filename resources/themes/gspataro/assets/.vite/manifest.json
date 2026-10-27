@@ -121,25 +121,9 @@
     "src": "src/images/pattern-light.svg"
   },
   "src/js/app.js": {
-    "file": "app-B7b-y3uq.js",
+    "file": "app-BaqOukta.js",
     "name": "app",
     "src": "src/js/app.js",
-    "isEntry": true,
-    "dynamicImports": [
-      "src/js/synth.js",
-      "src/js/homepage.js"
-    ]
-  },
-  "src/js/homepage.js": {
-    "file": "homepage-B6p-kCW8.js",
-    "name": "homepage",
-    "src": "src/js/homepage.js",
-    "isDynamicEntry": true
-  },
-  "src/js/synth.js": {
-    "file": "synth-DLnCLrli.js",
-    "name": "synth",
-    "src": "src/js/synth.js",
-    "isDynamicEntry": true
+    "isEntry": true
   }
 }
