@@ -5,6 +5,12 @@ document.body.append(customCursor);
 
 let isTouch = false;
 
+const clickableTargets = ['a', 'button', 'label'];
+
+function targetIsClickable(target) {
+    return target.closest(clickableTargets.join(',')) !== null;
+}
+
 document.addEventListener('touchstart', function (e) {
     isTouch = true;
 
@@ -36,15 +42,7 @@ document.addEventListener('mouseover', function (e) {
         return;
     }
 
-    /**
-     * @todo Simplify clickable target validation and add HTML label element
-     */
-
-    if (
-        e.target.tagName.toLowerCase() !== 'a' &&
-        e.target.closest('a') === null &&
-        e.target.tagName.toLowerCase() !== 'button' &&
-        e.target.closest('button') === null) {
+    if (!targetIsClickable(e.target)) {
         return;
     }
 
@@ -56,11 +54,7 @@ document.addEventListener('mouseout', function (e) {
         return;
     }
 
-    if (
-        e.target.tagName.toLowerCase() !== 'a' &&
-        e.target.closest('a') === null &&
-        e.target.tagName.toLowerCase() !== 'button' &&
-        e.target.closest('button') === null) {
+    if (!targetIsClickable(e.target)) {
         return;
     }
 
