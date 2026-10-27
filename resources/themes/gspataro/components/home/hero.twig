@@ -1,56 +1,37 @@
-{%embed './components/home/section.twig' with {
-    'label': '',
-    'next_text': 'Chi sono',
-    'id': 'benvenuto',
-    'fullscreen': true
-}%}
-    {%from './components/icon.twig' import icon%}
-    {%block content%}
-        <div id="hero-welcome" class="flex-1 h-full flex items-center justify-center">
-            <div class="relative text-center">
-                <div class="
-                    block
-                    w-3/4
-                    aspect-square
-                    bg-white
-                    mix-blend-difference
-                    absolute
-                    z-10
-                    top-1/2
-                    -translate-y-1/2
-                    left-1/2
-                    -translate-x-1/2
-                    animate-blob-morph">
-                </div>
-                <h2 class="uppercase text-lg font-normal font-oswald tablet-v:text-2xl">
-                    Giuseppe Spataro
-                </h2>
-                <p class="text-sm uppercase" role="doc-subtitle">
-                    Pianista &bullet; Sviluppatore Web
-                </p>
-                <div class="mt-xl relative z-20">
-                    <a href="#" id="hero-welcome-play" class="
-                        relative
-                        inline-flex
-                        w-lg
-                        h-lg
-                        items-center
-                        justify-center
-                        border-2
-                        border-ivory-lightest
-                        rounded-full
-                        no-underline
-                        text-ivory-lightest
-                        text-md
-                        group-data-[style=fortepiano]/body:border-thunder-darkest
-                        group-data-[style=fortepiano]/body:text-thunder-darkest">
-                        {{icon('play', '32', label: 'Apri pianoforte virtuale')}}
-                    </a>
-                </div>
+ {%from './components/icon.twig' import icon%}
+<section class="bg-(image:--bg-pattern-light) relative z-0">
+    <div class="bg-radial from-transparent to-ivory-100 to-90% absolute inset-0 -z-10"></div>
+
+    <div class="container h-[75vh] flex items-center justify-center">
+        <div class="relative text-center">
+
+            {# Blob #}
+            <div class="
+            block
+            w-3/4
+            aspect-square
+            bg-white
+            mix-blend-difference
+            absolute
+            z-10
+            top-1/2
+            -translate-y-1/2
+            left-1/2
+            -translate-x-1/2
+            animate-blob-morph">
             </div>
+            {# / Blob #}
+
+            {# Content #}
+            <h1 class="uppercase font-normal font-oswald text-h2 tablet-v:text-huge">
+                Giuseppe Spataro
+            </h1>
+            <p class="uppercase text-lg tablet-v:text-h5" role="doc-subtitle">
+                Pianista &bullet; Web Developer
+            </p>
+            {# / Content #}
+
         </div>
-        <div id="hero-keyboard" class="flex-1 flex flex-col justify-center data-[hidden=true]:hidden" data-hidden="true">
-            {%include './components/home/keyboard.twig'%}
-        </div>
-    {%endblock%}
-{%endembed%}
+    </div>
+
+</section>

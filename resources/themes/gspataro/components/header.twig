@@ -1,6 +1,6 @@
 {%from './components/icon.twig' import icon%}
 
-<header class="sticky top-0 z-20 has-data-open:text-ivory-100 desktop-nav:has-data-open:text-thunder-900">
+<header class="{% if floating %}fixed left-0 right-0{% else %}sticky{% endif %} top-0 z-20 has-data-open:text-ivory-100 desktop-nav:has-data-open:text-thunder-900">
     <div class="h-(--header-height) container flex items-center justify-between">
 
         {# Logo #}

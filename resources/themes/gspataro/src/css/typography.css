@@ -1,0 +1,17 @@
+@theme {
+    --font-sans: var(--font-geist);
+
+    --text-huge: 4.375rem;
+    --text-h1: 3.363rem;
+    --text-h2: 2.8rem;
+    --text-h3: 2.331rem;
+    --text-h4: 1.944rem;
+    --text-h5: 1.619rem;
+    --text-h6: 1.35rem;
+    --text-lead: 1.5rem;
+    --text-lg: 1.125rem;
+    --text-md: 1rem;
+    --text-sm: 0.875rem;
+
+    --text-base: theme(--text-lg);
+}

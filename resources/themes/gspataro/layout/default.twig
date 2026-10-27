@@ -5,12 +5,18 @@
     </head>
 
     <body class="data-hamburger-open:overflow-hidden desktop-nav:data-hamburger-open:overflow-y-auto">
-        {% include './components/header.twig' %}
+        {% include './components/header.twig' with {
+            "floating": page.layout.floatingHeader
+        } %}
         <main>
-            <div class="container">
+            {% if not page.layout.full %}
+                <div class="container">
+            {% endif %}
                 {% block main %}
                 {% endblock %}
-            </div>
+            {% if not page.layout.full %}
+                </div>
+            {% endif %}
         </main>
         {% include './components/footer.twig' %}
         {% include './components/foot.twig' %}

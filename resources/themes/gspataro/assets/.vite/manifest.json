@@ -1,6 +1,6 @@
 {
   "src/css/app.css": {
-    "file": "app-a7fg_IDa.css",
+    "file": "app-JVZ31N4s.css",
     "src": "src/css/app.css",
     "isEntry": true
   },
@@ -115,6 +115,10 @@
   "src/images/pattern-dark.svg": {
     "file": "pattern-dark-BToooDR2.svg",
     "src": "src/images/pattern-dark.svg"
+  },
+  "src/images/pattern-light.svg": {
+    "file": "pattern-light-ugGqekNC.svg",
+    "src": "src/images/pattern-light.svg"
   },
   "src/js/app.js": {
     "file": "app-B7b-y3uq.js",

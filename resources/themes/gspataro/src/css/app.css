@@ -1,11 +1,13 @@
 @import 'tailwindcss';
-@import './highlight-light-lite';
 @import 'swiper/css';
 
-@import './fonts';
-@import './colors';
-@import './spacers';
-@import './button';
+@import './highlight-light-lite.css';
+
+@import './fonts.css';
+@import './typography.css';
+@import './colors.css';
+@import './spacers.css';
+@import './button.css';
 
 @theme {
 
@@ -44,25 +46,6 @@
     --color-stiletto-dark: #882826;
     --color-stiletto-darker: #7C2523;
     --color-stiletto-darkest: #6C2220;
-
-    /**
-     * Font configs
-     */
-
-    --font-sans: var(--font-geist);
-
-    --text-h1: 3.363rem;
-    --text-h2: 2.8rem;
-    --text-h3: 2.331rem;
-    --text-h4: 1.944rem;
-    --text-h5: 1.619rem;
-    --text-h6: 1.35rem;
-    --text-lead: 1.5rem;
-    --text-lg: 1.125rem;
-    --text-md: 1rem;
-    --text-sm: 0.875rem;
-
-    --text-base: theme(--text-lg);
 
     /**
      * Breakpoints
@@ -112,6 +95,7 @@
         --header-height: calc(var(--spacing) * 20);
 
         --bg-pattern-dark: url("../images/pattern-dark.svg");
+        --bg-pattern-light: url("../images/pattern-light.svg");
     }
 
     /**

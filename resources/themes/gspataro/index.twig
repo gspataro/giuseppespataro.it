@@ -1,1 +1,12 @@
-{%extends "./layout/default.twig"%}
+{% set page = {
+    "layout": {
+        "full": true,
+        "floatingHeader": true
+    }
+}%}
+
+{% extends "./layout/default.twig" %}
+
+{% block main %}
+    {% include "./components/home/hero.twig" %}
+{% endblock %}
