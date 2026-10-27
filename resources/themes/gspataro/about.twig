@@ -2,16 +2,20 @@
 
 {% set page = {
     "title": "Chi sono",
-    "id": "about"
+    "id": "about",
+    "heading": {
+        "title": "Chi sono"
+    }
 } %}
 
 {%extends "./layout/default.twig"%}
 {%block main%}
+    <div class="pt-3xl pb-5xl">
         <section class="bg-thunder-darker rounded-3xl flex flex-col-reverse text-ivory-lightest/80 mb-3xl tablet-h:flex-row tablet-h:justify-between tablet-h:items-stretch">
             <div class="p-xs prose tablet-h:max-w-3/5 tablet-h:p-lg">
-                <h1 class="text-ivory-lightest">
+                <h2 class="text-ivory-lightest">
                     Mi presento
-                </h1>
+                </h2>
                 <p>
                     Mi chiamo Giuseppe Spataro.
                 </p>
@@ -102,4 +106,5 @@
                 ]
             } only%}
         </section>
+    </div>
 {%endblock%}

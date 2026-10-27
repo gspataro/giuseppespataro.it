@@ -11,13 +11,15 @@
         } %}
 
         <main>
-            {% if page.layout.showHeading %}
+            {% if page.heading %}
                 {% block heading %}
                     <section class="bg-ivory-300 py-3xl">
                         <div class="container">
                             <div class="prose tablet-v:w-2/3">
                                 <h1>{{ page.heading.title }}</h1>
-                                <p class="text-lead">{{ page.heading.description }}</p>
+                                {% if page.heading.description %}
+                                    <p class="text-lead">{{ page.heading.description }}</p>
+                                {% endif %}
                             </div>
                         </div>
                     </section>
