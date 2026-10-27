@@ -1,0 +1,34 @@
+@layer components {
+
+    .cursor {
+        @apply
+            hidden
+            bg-white
+            w-5
+            h-5
+            rounded-full
+            fixed
+            top-0
+            left-0
+            z-50
+            mix-blend-difference
+            transition-transform
+            duration-200
+            pointer-events-none;
+
+        &.hover {
+            @apply
+                bg-transparent
+                border
+                border-solid
+                border-white
+                scale-180;
+        }
+
+        &.click {
+            @apply
+                bg-white
+                scale-60;
+        }
+    }
+}

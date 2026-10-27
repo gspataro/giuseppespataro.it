@@ -1,0 +1,9 @@
+@theme {
+    --breakpoint-tablet-v: 768px;
+    --breakpoint-tablet-h: 1024px;
+    --breakpoint-laptop-sm: 1280px;
+    --breakpoint-laptop-lg: 1440px;
+    --breakpoint-desktop: 1920px;
+
+    --breakpoint-desktop-nav: theme(--breakpoint-tablet-v);
+}

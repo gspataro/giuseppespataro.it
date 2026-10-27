@@ -1,6 +1,6 @@
 <article {{html_attributes(attributes ?? {})}}>
     {%if post.metadata.thumbnail%}
-        <figure class="mb-2xs group overflow-hidden">
+        <figure class="mb-xs group overflow-hidden">
             <a href="{{url(post.id)}}">
                 {{image('/' ~ post.metadata.thumbnail.src, 'thumbnail', {
                     alt: post.metadata.thumbnail.alt,
@@ -9,22 +9,22 @@
             </a>
         </figure>
     {%endif%}
-    {%if related('articles_cats')%}
+    {#{%if related('articles_cats')%}
         {%include './components/article/categories.twig' with {
             categories: related('articles_cats'),
             attributes: {
                 class: 'mb-2xs'
             }
         } only%}
-    {%endif%}
-    <header class="mb-3xs">
-        <{{heading_type ?? 'h5'}}>
+    {%endif%}#}
+    <header class="mb-5xs">
+        <h1 class="h5">
             <a href="{{url(post.id)}}" class="text-current no-underline hover:underline">
                 {{post.metadata.title}}
             </a>
-        </{{heading_type ?? 'h5'}}>
+        </h1>
     </header>
-    <time datetime="{{post.metadata.published|date('Y-m-d')}}" class="mb-xs">
+    <time datetime="{{post.metadata.published|date('Y-m-d')}}" class="text-thunder-700">
         {{post.metadata.published|format_date('long', locale: 'it')}}
     </time>
 </article>
