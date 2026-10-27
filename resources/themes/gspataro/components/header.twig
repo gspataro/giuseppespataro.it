@@ -1,19 +1,13 @@
 {%from './components/icon.twig' import icon%}
 
-<header class="
-    sticky
-    top-0
-    z-20">
+<header class="sticky top-0 z-20 has-data-open:text-ivory-100 desktop-nav:has-data-open:text-thunder-900">
     <div class="h-(--header-height) container flex items-center justify-between">
 
         {# Logo #}
         <a href="{{ url('index') }}" class="text-inherit">
             {%include './components/logo.twig' with {
                 'width': 212,
-                'height': 26,
-                'attributes': {
-                    'class': 'pointer-events-none'
-                }
+                'height': 26
             }%}
         </a>
         {# / Logo #}
