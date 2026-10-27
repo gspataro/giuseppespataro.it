@@ -13,7 +13,13 @@
         <main>
             {% if page.heading %}
                 {% block heading %}
-                    <section class="bg-ivory-300 py-3xl">
+                    <section class="
+                        {{ page.heading.background ?? 'bg-ivory-300' }}
+                        {{ page.heading.color ?? 'text-thunder-900' }}
+                        py-3xl
+                        {% if page.layout.floatingHeader %}
+                            pt-[calc(var(--spacing-xl)+var(--header-height))]
+                        {% endif %}">
                         <div class="container">
                             <div class="prose tablet-v:w-2/3">
                                 <h1>{{ page.heading.title }}</h1>
