@@ -9,6 +9,10 @@
                 mb-xs
                 first:mt-0
                 last:mb-0;
+
+            .heading-permalink {
+                @apply invisible;
+            }
         }
 
         figure {
