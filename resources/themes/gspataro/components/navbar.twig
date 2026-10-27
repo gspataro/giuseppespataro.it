@@ -15,10 +15,10 @@
     }
 } %}
 
-<nav class="flex gap-xs group/navigation tablet-h:gap-md" data-open>
+<nav class="flex gap-xs group/navigation tablet-h:gap-md" id="navbar">
 
     {# Sound icon #}
-    <a href="#" class="
+    <button class="
         bg-ivory-200
         h-12
         w-12
@@ -30,11 +30,11 @@
         text-thunder-900
         no-underline">
         {{ icon('sound', 24, 24, 'Disattiva audio') }}
-    </a>
+    </button>
     {# / Sound Icon #}
 
     {# Hamburger Icon #}
-    <a href="#" class="
+    <button id="navbar-hamburger-icon" class="
         bg-ivory-200
         h-12
         w-12
@@ -49,21 +49,22 @@
         {{ icon('dots', 32, 32, 'Apri menu', {
             'class': 'group-data-open/navigation:rotate-90'
         }) }}
-    </a>
+    </button>
     {# / Hamburger Icon #}
 
     {# Hamburger Menu #}
-    <div class="
+    <div id="navbar-hamburger-icon" class="
         hidden
-        bg-thunder-900
-        absolute
-        top-full
+        bg-ivory-500
+        fixed
+        top-0
         left-0
         right-0
         h-screen
-        z-10
+        -z-10
         flex-col
         gap-xs
+        pt-(--header-height)
         px-xs
         group-data-open/navigation:flex
         desktop-nav:contents

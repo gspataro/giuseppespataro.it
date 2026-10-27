@@ -120,22 +120,7 @@
      */
 
     :root {
-        --header-height: 70px;
-        --header-padding-y: var(--spacing-md);
-        --container-padding-y: var(--spacing-md);
-
-        @media (width >= theme(--breakpoint-tablet-h)) {
-            --header-height: 80px;
-            --container-padding-y: var(--spacing-sm);
-        }
-
-        @media (width >= theme(--breakpoint-laptop-sm)) {
-            --container-padding-y: var(--spacing-md);
-        }
-
-        @media (width >= theme(--breakpoint-desktop)) {
-            --header-height: 100px;
-        }
+        --header-height: calc(var(--spacing) * 20);
     }
 
     /**

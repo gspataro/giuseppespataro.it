@@ -1,4 +1,5 @@
 import './ui';
+import './navbar';
 import './favicon';
 import './slider';
 import './player';
