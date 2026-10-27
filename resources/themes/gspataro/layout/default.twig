@@ -5,19 +5,37 @@
     </head>
 
     <body class="data-hamburger-open:overflow-hidden desktop-nav:data-hamburger-open:overflow-y-auto">
+
         {% include './components/header.twig' with {
             "floating": page.layout.floatingHeader
         } %}
+
         <main>
+            {% if page.layout.showHeading %}
+                {% block heading %}
+                    <section class="bg-ivory-300 py-3xl">
+                        <div class="container">
+                            <div class="prose tablet-v:w-2/3">
+                                <h1>{{ page.heading.title }}</h1>
+                                <p class="text-lead">{{ page.heading.description }}</p>
+                            </div>
+                        </div>
+                    </section>
+                {% endblock %}
+            {% endif %}
+
             {% if not page.layout.full %}
                 <div class="container">
             {% endif %}
-                {% block main %}
-                {% endblock %}
+
+            {% block main %}
+            {% endblock %}
+
             {% if not page.layout.full %}
                 </div>
             {% endif %}
         </main>
+
         {% include './components/footer.twig' %}
         {% include './components/foot.twig' %}
     </body>

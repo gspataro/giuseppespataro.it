@@ -6,13 +6,13 @@
         attributes ?? {}
     )}}>
         {%if archive.pagination.prev%}
-            <a href="{{url(archive.pagination.prev)}}" class="cta cta-inverted">
+            <a href="{{url(archive.pagination.prev)}}" class="cta cta-inverted text-lg">
                 PRECEDENTE
             </a>
         {%endif%}
         <div class="flex-1"></div>
         {%if archive.pagination.next%}
-            <a href="{{url(archive.pagination.next)}}" class="cta">
+            <a href="{{url(archive.pagination.next)}}" class="cta text-lg">
                 SUCCESSIVO
             </a>
         {%endif%}
