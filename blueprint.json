@@ -119,17 +119,9 @@
             "slug": "/darkside",
             "generate": "once"
         },
-        "webdev@index": {
-            "draft": true,
-            "contents": [
-                {
-                    "group": "webdev_projects",
-                    "orderBy": "frontmatter.published",
-                    "order": "desc"
-                }
-            ],
-            "template": "webdev",
-            "slug": "/webdev/index",
+        "developer": {
+            "template": "developer",
+            "slug": "/sviluppatore",
             "generate": "once"
         },
         "about": {

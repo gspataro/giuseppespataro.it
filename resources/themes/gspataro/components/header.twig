@@ -4,7 +4,7 @@
     <div class="h-(--header-height) container flex items-center justify-between">
 
         {# Logo #}
-        <a href="{{ url('index') }}" class="text-inherit">
+        <a href="{{ url('index') }}" class="{% if page.header.whiteLogo %}text-ivory-100{% else %}text-inherit{% endif %}">
             {%include './components/logo.twig' with {
                 'width': 212,
                 'height': 26

@@ -1,0 +1,19 @@
+<section {{ html_attributes(
+    {
+        "class": "bg-ivory-300 text-thunder-900",
+    },
+    attributes ?? {}
+) }}>
+    <div class="container py-3xl {% if page.layout.floatingHeader %}pt-[calc(var(--spacing-xl)+var(--header-height))]{% endif %}">
+        <div class="prose tablet-v:w-2/3">
+            {% block content %}
+                {% if title %}
+                    <h1>{{ title }}</h1>
+                {% endif %}
+                {% if description %}
+                    <p class="text-lead">{{ description }}</p>
+                {% endif %}
+            {% endblock %}
+        </div>
+    </div>
+</section>

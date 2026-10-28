@@ -13,22 +13,12 @@
         <main>
             {% if page.heading %}
                 {% block heading %}
-                    <section class="
-                        {{ page.heading.background ?? 'bg-ivory-300' }}
-                        {{ page.heading.color ?? 'text-thunder-900' }}
-                        py-3xl
-                        {% if page.layout.floatingHeader %}
-                            pt-[calc(var(--spacing-xl)+var(--header-height))]
-                        {% endif %}">
-                        <div class="container">
-                            <div class="prose tablet-v:w-2/3">
-                                <h1>{{ page.heading.title }}</h1>
-                                {% if page.heading.description %}
-                                    <p class="text-lead">{{ page.heading.description }}</p>
-                                {% endif %}
-                            </div>
-                        </div>
-                    </section>
+                    {% embed "./components/heading.twig" with {
+                        "title": page.heading.title,
+                        "description": page.heading.description,
+                        "attributes": page.heading.attributes ?? {}
+                    } %}
+                    {% endembed %}
                 {% endblock %}
             {% endif %}
 
