@@ -124,6 +124,11 @@
             "slug": "/sviluppatore",
             "generate": "once"
         },
+        "pianist": {
+            "template": "pianist",
+            "slug": "/pianista",
+            "generate": "once"
+        },
         "about": {
             "contents": [
                 "services",

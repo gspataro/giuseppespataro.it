@@ -1,0 +1,86 @@
+@layer components {
+
+    /**
+     * Using plain CSS, too complex for tailwind
+     */
+
+    .breakout {
+        --breakout-padding-x: minmax(theme(--spacing-xs), 1fr);
+        --breakout-col: minmax(0, var(--container-mobile-width));
+
+        display: grid;
+        grid-template-columns:
+            var(--breakout-padding-x)
+            var(--breakout-col)
+            var(--breakout-padding-x);
+
+        @media (width >= theme(--breakpoint-tablet-h)) {
+            --breakout-padding-x: minmax(theme(--spacing-md), 1fr);
+            --breakout-col: minmax(0, calc(var(--container-desktop-width) / 2));
+
+            grid-template-columns:
+                var(--breakout-padding-x)
+                repeat(2, var(--breakout-col))
+                var(--breakout-padding-x);
+        }
+
+        .breakout-col:first-child,
+        .breakout-col:last-child {
+            grid-column: 2;
+        }
+
+        .breakout-col:first-child.breakout-col-full,
+        .breakout-col:last-child.breakout-col-full {
+            grid-column: 1 / 4;
+        }
+
+        .breakout-col:first-child.breakout-col-full {
+
+            @media (width >= theme(--breakpoint-tablet-h)) {
+                grid-column: 1 / 3;
+            }
+        }
+
+        .breakout-col:last-child.breakout-col-full {
+
+            @media (width >= theme(--breakpoint-tablet-h)) {
+            grid-column: 3 / 5;
+        }
+        }
+
+        .breakout-col:first-child {
+
+            @media (width >= theme(--breakpoint-tablet-h)) {
+                grid-column: 2;
+            }
+        }
+
+        .breakout-col:last-child {
+
+            @media (width >= theme(--breakpoint-tablet-h)) {
+                grid-column: 3;
+            }
+        }
+
+        /*.breakout-pl,
+        .breakout-pr {
+            grid-row: 1 / -1;
+        }
+
+        .breakout-pr {
+            grid-column: 3 / 4;
+
+            @media (width >= theme(--breakpoint-tablet-h)) {
+                grid-column: 4 / 5;
+            }
+        }
+
+        .breakout-col {
+            grid-column: 2;
+
+            @media (width >= theme(--breakpoint-tablet-h)) {
+                grid-column: auto;
+            }
+        }*/
+    }
+}
