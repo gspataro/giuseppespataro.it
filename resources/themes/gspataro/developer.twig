@@ -2,9 +2,7 @@
     "title": "Sviluppatore",
     "id": "developer",
     "heading": {
-        "title": "Da musicista a musicista",
-        "background": "bg-thunder-900",
-        "color": "text-ivory-100"
+        "title": "Sviluppatore"
     },
     "header": {
         "whiteLogo": true
@@ -14,11 +12,56 @@
     }
 } %}
 
-{% include "./layout/default.twig" %}
+{% extends "./layout/default.twig" %}
 
-{% block headingContent %}
-    Lorem ipsum
+{% block heading %}
+    {% embed "./components/heading.twig" with {
+        "attributes": {
+            "class": "!bg-thunder-900 !text-ivory-100 !py-4xl"
+        }
+    } %}
+        {% block content %}
+            <div class="prose mx-auto tablet-v:w-2/3">
+                <h1 class="text-center">
+                    Da <span class="text-brass-400">musicista</span> a <span class="text-brass-400">musicista</span>
+                </h1>
+                <p class="text-center text-lead text-ivory-800">
+                    Aiuto i musicisti nella <span class="text-ivory-100">creazione</span> del loro <span class="text-ivory-100">sito web</span>,
+                    curandone i contenuti nel tempo e occupandomi degli <span class="text-ivory-100">aggiornamenti</span>.
+                </p>
+            </div>
+        {% endblock %}
+    {% endembed %}
 {% endblock %}
 
 {% block main %}
+    <div class="my-3xl">
+        <h2 class="mb-xl">Di cosa mi occupo</h2>
+        <div class="grid grid-cols-3 gap-xs">
+            <div class="bg-ivory-200 p-xl rounded-4xl prose">
+                <h3>
+                    Progettazione e realizzazione
+                </h3>
+                <p>
+                    Un sito personale è la propria vetrina, un luogo dove tenere la propria biografia, esperienze ed eventi. Realizzare un sito web personale richiede esperienza con interfacce grafiche e altri aspetti tecnici. Mi occupo di tutto ciò che va dalla progettazione, alla realizzazione, alla pubblicazione del sito web.
+                </p>
+            </div>
+            <div class="bg-ivory-200 p-xl rounded-4xl prose">
+                <h3>
+                    Gestione dei contenuti
+                </h3>
+                <p>
+                    Concerti, collaborazioni, registrazioni e progetti cambiano nel tempo. Mi occupo di aggiornare i contenuti dei siti web per tenere queste informazioni attuali. La propria presenza online non deve diventare una fotografia superata del proprio percorso musicale.
+                </p>
+            </div>
+            <div class="bg-ivory-200 p-xl rounded-4xl prose">
+                <h3>
+                    Manutenzione
+                </h3>
+                <p>
+                    Un sito non è qualcosa che si realizza una volta e si può dimenticare. Aggiornamenti, controlli e verifiche tecniche aiutano a mantenerlo funzionante, sicuro e compatibile con le tecnologie più recenti, evitando che diventi un problema da affrontare proprio quando serve.
+                </p>
+            </div>
+        </div>
+    </div>
 {% endblock %}
