@@ -53,8 +53,9 @@
     {# / Hamburger Icon #}
 
     {# Hamburger Menu #}
-    <div id="navbar-hamburger-icon" class="
-        hidden
+    <div id="navbar-hamburger-menu" class="
+        invisible
+        flex
         bg-thunder-900
         fixed
         top-0
@@ -66,7 +67,8 @@
         gap-xs
         pt-(--header-height)
         px-xs
-        group-data-open/navigation:flex
+        desktop-nav:visible!
+        desktop-nav:opacity-100!
         desktop-nav:contents
         desktop-nav:group-data-open/navigation:contents
         desktop-nav:static
@@ -75,13 +77,14 @@
         desktop-nav:p-0
         ">
         {# Main Navigation #}
-        <ul id="navbar-main" class="
+        <ul id="navbar-main" data-animate class="
             bg-ivory-200
             w-full
             p-2xs
             flex
             flex-col
             rounded-2xl
+            desktop-nav:transform-none!
             desktop-nav:w-auto
             desktop-nav:flex-row
             desktop-nav:items-center
@@ -123,7 +126,7 @@
         {# / Main Navigation #}
 
         {# Contacts CTA #}
-        <a href="{{ url('contattami') }}" class="
+        <a href="{{ url('contattami') }}" data-animate class="
         bg-thunder-800
         px-sm
         py-xs
@@ -132,6 +135,7 @@
         uppercase
         no-underline
         hover:bg-thunder-700
+        desktop-nav:transform-none!
         desktop-nav:py-2xs
         desktop-nav:rounded-full">
             Scrivimi
@@ -139,7 +143,7 @@
         {# / Contacts CTA #}
 
         {# Socials #}
-        <div class="mt-sm text-center desktop-nav:hidden">
+        <div class="mt-sm text-center desktop-nav:hidden" data-animate>
             {% include "./components/social.twig" %}
         </div>
         {# / Socials #}
