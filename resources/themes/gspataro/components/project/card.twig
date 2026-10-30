@@ -15,17 +15,17 @@
     {%endif%}
     <header class="mb-3xs">
         <{{heading_type ?? 'h5'}}>
-            <a href="{{url(post.id)}}" class="text-thunder-darkest no-underline group-data-[style=fortepiano]:text-ivory-lightest">
+            <a href="{{url(post.id)}}" class="text-thunder-900 no-underline">
                 {{post.metadata.name}}
             </a>
         </{{heading_type ?? 'h5'}}>
     </header>
     {%if post.metadata.description%}
-        <p class="line-clamp-1 mb-xs group-data-[style=fortepiano]:text-ivory-lightest">
+        <p class="line-clamp-1 mb-xs">
             {{post.metadata.description}}
         </p>
     {%endif%}
-    <a href="{{url(post.id)}}" class="cta group-data-[style=fortepiano]:text-ivory-lightest">
+    <a href="{{url(post.id)}}" class="cta ">
         Scopri di più
     </a>
 </article>

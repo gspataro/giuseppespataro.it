@@ -16,45 +16,6 @@
 @import './highlight.css';
 @import './breakout.css';
 
-@theme {
-
-    /**
-     * Colors @todo Remove this old colors
-     */
-
-    --color-thunder-lightest: #656465;
-    --color-thunder-lighter: #4f4d4f;
-    --color-thunder-light: #434143;
-    --color-thunder: #393739;
-    --color-thunder-dark: #232123;
-    --color-thunder-darker: #191719;
-    --color-thunder-darkest: #121112;
-
-    --color-ivory-lightest: #FFFFF8;
-    --color-ivory-lighter: #FFFFF5;
-    --color-ivory-light: #FFFFF2;
-    --color-ivory: #FFFFF0;
-    --color-ivory-dark: #E6E6D8;
-    --color-ivory-darker: #CCCCC0;
-    --color-ivory-darkest: #B3B3A8;
-
-    --color-brass-lightest: #F9D5B6;
-    --color-brass-lighter: #F7C192;
-    --color-brass-light: #F4B379;
-    --color-brass: #F2A25C;
-    --color-brass-dark: #EB8C38;
-    --color-brass-darker: #D77219;
-    --color-brass-darkest: #B45F14;
-
-    --color-stiletto-lightest: #CD625F;
-    --color-stiletto-lighter: #C44441;
-    --color-stiletto-light: #B13735;
-    --color-stiletto: #9A2E2C;
-    --color-stiletto-dark: #882826;
-    --color-stiletto-darker: #7C2523;
-    --color-stiletto-darkest: #6C2220;
-}
-
 @layer base {
 
     :root {
