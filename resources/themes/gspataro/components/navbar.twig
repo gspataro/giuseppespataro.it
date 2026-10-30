@@ -18,7 +18,7 @@
 <nav class="flex gap-xs group/navigation tablet-h:gap-md" id="navbar">
 
     {# Sound icon #}
-    <button class="
+    <button id="sound-icon" class="
         bg-ivory-200
         h-12
         w-12
@@ -28,8 +28,10 @@
         items-center
         justify-center
         text-thunder-900
-        no-underline">
-        {{ icon('sound', 24, 24, 'Disattiva audio') }}
+        no-underline
+        group">
+        {# {{ icon('sound', 24, 24, 'Disattiva audio') }} #}
+        {% include "./components/sound-icon.twig" %}
     </button>
     {# / Sound Icon #}
 

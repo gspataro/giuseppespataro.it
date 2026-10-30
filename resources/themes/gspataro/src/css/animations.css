@@ -24,4 +24,19 @@
             border-radius: 40% 60% 42% 58% / 41% 51% 49% 59%;
         }
     }
+
+    /**
+     * Sound
+     */
+
+    --animate-sound: sound 0.6s ease-in-out infinite both alternate;
+
+    @keyframes sound {
+        0% {
+            transform: scaleY(1);
+        }
+        100% {
+            transform: scaleY(0.5);
+        }
+    }
 }

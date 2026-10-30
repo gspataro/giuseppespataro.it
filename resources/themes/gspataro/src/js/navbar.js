@@ -1,7 +1,19 @@
 import {animate} from "motion";
+import sound from "./sound";
 
 const navbar = document.getElementById('navbar');
 const navbarHamburgerIcon = document.getElementById('navbar-hamburger-icon');
+const soundIcon = document.getElementById('sound-icon');
+
+soundIcon.addEventListener('click', () => {
+    if ('muted' in soundIcon.dataset) {
+        delete soundIcon.dataset.muted;
+    } else {
+        soundIcon.dataset.muted = 'muted';
+    }
+
+    sound.toggle();
+});
 
 navbar.hamburger = {
     toggler: navbarHamburgerIcon,

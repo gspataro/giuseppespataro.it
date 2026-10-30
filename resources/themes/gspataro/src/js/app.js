@@ -5,3 +5,4 @@ import './slider';
 import './player';
 import './accordion';
 import './image';
+import './sound';
