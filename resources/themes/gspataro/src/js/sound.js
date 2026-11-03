@@ -1,3 +1,5 @@
+/** @todo Add a cookie to remember user sound preferences */
+
 const sound = {
     context: null,
     gainNode: null,
