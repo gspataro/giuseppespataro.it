@@ -1,4 +1,5 @@
 /** @todo Add a cookie to remember user sound preferences */
+import ui from "./ui";
 
 const sound = {
     context: null,
@@ -47,7 +48,7 @@ const sound = {
 };
 
 document.addEventListener('click', () => {
-    if (!sound.context) {
+    if (!sound.context && !ui.isTouch) {
         sound.init();
     }
 });

@@ -1,5 +1,5 @@
 const ui = {
-    isTouch: false,
+    isTouch: true,
     clickableTargets: ['a', 'button', 'label'],
     uiChangeEvent: new CustomEvent('ui-change'),
     targetIsClickable: function (target) {
