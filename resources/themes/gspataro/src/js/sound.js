@@ -31,19 +31,21 @@ const sound = {
     toggle: function () {
         this.context.state === 'suspended' ? this.unmute() : this.mute();
     },
-    loadSound: async function (audioUrl) {
+    audioFromUrl: async function (audioUrl) {
         const response = await fetch(audioUrl);
         const audioBuffer = await response.arrayBuffer();
 
-        return await this.context.decodeAudioData(audioBuffer);
-    },
-    playSound: async function (audioBuffer) {
-        const source = this.context.createBufferSource();
+        return {
+            buffer: await sound.context.decodeAudioData(audioBuffer),
+            play: async function () {
+                const source = sound.context.createBufferSource();
 
-        source.buffer = audioBuffer;
-        source.connect(this.context.destination);
+                source.buffer = this.buffer;
+                source.connect(sound.context.destination);
 
-        source.start(0);
+                source.start(0);
+            }
+        };
     }
 };
 
