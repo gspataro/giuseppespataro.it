@@ -5,7 +5,15 @@ const navbar = document.getElementById('navbar');
 const navbarHamburgerIcon = document.getElementById('navbar-hamburger-icon');
 const soundIcon = document.getElementById('sound-icon');
 
+document.addEventListener('sound-init', () => {
+    delete soundIcon.dataset.muted;
+});
+
 soundIcon.addEventListener('click', () => {
+    if (!sound.context) {
+        return;
+    }
+
     if ('muted' in soundIcon.dataset) {
         delete soundIcon.dataset.muted;
     } else {
