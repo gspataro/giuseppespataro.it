@@ -1,9 +1,10 @@
 const sound = {
-    context: new AudioContext(),
+    context: null,
     gainNode: null,
     maxGain: 1,
     muted: false,
     init: function () {
+        this.context = new AudioContext();
         this.gainNode = this.context.createGain();
 
         this.gainNode.connect(this.context.destination);
@@ -11,6 +12,12 @@ const sound = {
         this.gainNode.gain.value = this.maxGain;
         this.gainNode.gain.setValueAtTime(0, this.context.currentTime);
         this.gainNode.gain.linearRampToValueAtTime(0.2, this.context.currentTime + 0.5);
+
+        const soundInitEvent = new CustomEvent('sound-init', {
+            detail: this.context
+        });
+
+        document.dispatchEvent(soundInitEvent);
     },
     mute: function () {
         this.context.suspend();
@@ -23,7 +30,10 @@ const sound = {
     }
 };
 
-sound.init();
-
+document.addEventListener('click', () => {
+    if (!sound.context) {
+        sound.init();
+    }
+});
 
 export default sound;
