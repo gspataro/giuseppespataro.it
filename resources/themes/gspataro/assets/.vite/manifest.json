@@ -1,4 +1,8 @@
 {
+  "src/audio/hover.flac": {
+    "file": "hover-DWFuhaiB.flac",
+    "src": "src/audio/hover.flac"
+  },
   "src/css/app.css": {
     "file": "app-CdACXA4E.css",
     "src": "src/css/app.css",
@@ -121,9 +125,12 @@
     "src": "src/images/pattern-light.svg"
   },
   "src/js/app.js": {
-    "file": "app-C-UQpkP_.js",
+    "file": "app-xkSMVhns.js",
     "name": "app",
     "src": "src/js/app.js",
-    "isEntry": true
+    "isEntry": true,
+    "assets": [
+      "hover-DWFuhaiB.flac"
+    ]
   }
 }

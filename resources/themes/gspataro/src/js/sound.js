@@ -37,13 +37,27 @@ const sound = {
 
         return {
             buffer: await sound.context.decodeAudioData(audioBuffer),
-            play: async function () {
+            volume: 1,
+            source: null,
+            setVolume: function (value) {
+                this.volume = Math.max(0, Math.min(1, value));
+            },
+            play: function () {
                 const source = sound.context.createBufferSource();
+                const sourceGain = sound.context.createGain();
 
                 source.buffer = this.buffer;
-                source.connect(sound.context.destination);
+                sourceGain.gain.value = this.volume;
+
+                source.connect(sourceGain);
+                sourceGain.connect(sound.context.destination);
 
                 source.start(0);
+                this.source = source;
+            },
+            stop: function () {
+                this.source?.stop();
+                this.source = null;
             }
         };
     }
