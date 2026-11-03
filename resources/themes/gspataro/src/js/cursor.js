@@ -1,30 +1,18 @@
+import ui from './ui';
+
 const customCursor = document.createElement('div');
 customCursor.style.display = 'none';
 customCursor.classList.add('cursor');
 document.body.append(customCursor);
 
-let isTouch = false;
-
-const clickableTargets = ['a', 'button', 'label'];
-
-function targetIsClickable(target) {
-    return target.closest(clickableTargets.join(',')) !== null;
-}
-
-document.addEventListener('touchstart', function (e) {
-    isTouch = true;
-
-    customCursor.style.display = 'none';
-}, {
-    passive: true
-});
-
-document.addEventListener('mousemove', function (e) {
-    isTouch = false;
+document.addEventListener('ui-change', function () {
+    if (ui.isTouch) {
+        customCursor.style.display = 'none';
+    }
 });
 
 document.addEventListener('pointermove', function (e) {
-    if (isTouch) {
+    if (ui.isTouch) {
         return;
     }
 
@@ -38,11 +26,11 @@ document.addEventListener('pointermove', function (e) {
 });
 
 document.addEventListener('mouseover', function (e) {
-    if (isTouch) {
+    if (ui.isTouch) {
         return;
     }
 
-    if (!targetIsClickable(e.target)) {
+    if (!ui.targetIsClickable(e.target)) {
         return;
     }
 
@@ -50,11 +38,11 @@ document.addEventListener('mouseover', function (e) {
 });
 
 document.addEventListener('mouseout', function (e) {
-    if (isTouch) {
+    if (ui.isTouch) {
         return;
     }
 
-    if (!targetIsClickable(e.target)) {
+    if (!ui.targetIsClickable(e.target)) {
         return;
     }
 
@@ -62,7 +50,7 @@ document.addEventListener('mouseout', function (e) {
 });
 
 document.addEventListener('mousedown', function () {
-    if (isTouch) {
+    if (ui.isTouch) {
         return;
     }
 
@@ -70,7 +58,7 @@ document.addEventListener('mousedown', function () {
 });
 
 document.addEventListener('mouseup', function () {
-    if (isTouch) {
+    if (ui.isTouch) {
         return;
     }
 
