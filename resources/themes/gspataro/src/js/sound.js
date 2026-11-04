@@ -1,4 +1,3 @@
-/** @todo Add a cookie to remember user sound preferences */
 import ui from "./ui";
 
 const preferences = {
