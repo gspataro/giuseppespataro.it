@@ -1,13 +1,46 @@
 import ui from './ui';
 
-const customCursor = document.createElement('div');
-customCursor.style.display = 'none';
-customCursor.classList.add('cursor');
-document.body.append(customCursor);
+const cursor = {
+    element: document.createElement('div'),
+    init: function () {
+        this.element.style.display = 'none';
+        this.element.classList.add('cursor');
+
+        document.body.append(this.element);
+    },
+    hide: function () {
+        this.element.style.display = 'none';
+    },
+    show: function () {
+        this.element.style.display = 'block';
+    },
+    updatePosition: function (x, y) {
+        this.element.style.top = y + 'px';
+        this.element.style.left = x + 'px';
+    },
+    hoverState: function (value) {
+        if (value === true) {
+            this.element.classList.add('hover');
+            return;
+        }
+
+        this.element.classList.remove('hover');
+    },
+    clickState: function (value) {
+        if (value === true) {
+            this.element.classList.add('click');
+            return;
+        }
+
+        this.element.classList.remove('click');
+    }
+};
+
+cursor.init();
 
 document.addEventListener('ui-change', function () {
     if (ui.isTouch) {
-        customCursor.style.display = 'none';
+        cursor.hide();
     }
 });
 
@@ -16,13 +49,11 @@ document.addEventListener('pointermove', function (e) {
         return;
     }
 
-    const xpos = e.clientX - (customCursor.clientWidth / 2);
-    const ypos = e.clientY - (customCursor.clientHeight / 2);
+    const xpos = e.clientX - (cursor.element.clientWidth / 2);
+    const ypos = e.clientY - (cursor.element.clientHeight / 2);
 
-    customCursor.style.display = 'block';
-
-    customCursor.style.top = ypos + 'px';
-    customCursor.style.left = xpos + 'px';
+    cursor.show();
+    cursor.updatePosition(xpos, ypos);
 });
 
 document.addEventListener('mouseover', function (e) {
@@ -34,7 +65,7 @@ document.addEventListener('mouseover', function (e) {
         return;
     }
 
-    customCursor.classList.add('hover');
+    cursor.hoverState(true);
 });
 
 document.addEventListener('mouseout', function (e) {
@@ -46,7 +77,7 @@ document.addEventListener('mouseout', function (e) {
         return;
     }
 
-    customCursor.classList.remove('hover');
+    cursor.hoverState(false);
 });
 
 document.addEventListener('mousedown', function () {
@@ -54,7 +85,7 @@ document.addEventListener('mousedown', function () {
         return;
     }
 
-    customCursor.classList.add('click');
+    cursor.clickState(true);
 });
 
 document.addEventListener('mouseup', function () {
@@ -62,5 +93,5 @@ document.addEventListener('mouseup', function () {
         return;
     }
 
-    customCursor.classList.remove('click');
+    cursor.clickState(false);
 });
