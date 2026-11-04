@@ -10,10 +10,6 @@ document.addEventListener('sound-init', () => {
 });
 
 soundIcon.addEventListener('click', () => {
-    if (!sound.context) {
-        return;
-    }
-
     if ('muted' in soundIcon.dataset) {
         delete soundIcon.dataset.muted;
     } else {

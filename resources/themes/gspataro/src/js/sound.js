@@ -1,6 +1,11 @@
 /** @todo Add a cookie to remember user sound preferences */
 import ui from "./ui";
 
+const preferences = {
+    getMuted: () => localStorage.getItem('sound-muted') ?? false,
+    setMuted: (value) => localStorage.setItem('sound-muted', value)
+};
+
 const sound = {
     context: null,
     gainNode: null,
@@ -24,11 +29,17 @@ const sound = {
     },
     mute: function () {
         this.context.suspend();
+        preferences.setMuted(true);
     },
     unmute: function () {
         this.context.resume();
+        preferences.setMuted(false);
     },
     toggle: function () {
+        if (!this.context) {
+            this.init();
+        }
+
         this.context.state === 'suspended' ? this.unmute() : this.mute();
     },
     audioFromUrl: async function (audioUrl) {
@@ -64,7 +75,7 @@ const sound = {
 };
 
 document.addEventListener('click', () => {
-    if (!sound.context && !ui.isTouch) {
+    if (!sound.context && !ui.isTouch && preferences.getMuted() === 'false') {
         sound.init();
     }
 });
