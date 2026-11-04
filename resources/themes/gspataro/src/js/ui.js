@@ -8,6 +8,9 @@ const ui = {
     uiChangeEvent: new CustomEvent('ui-change'),
     targetIsClickable: function (target) {
         return target.closest(this.clickableTargets.join(',')) !== null;
+    },
+    getClickableTarget: function (target) {
+        return target.closest(this.clickableTargets.join(','));
     }
 };
 
@@ -36,11 +39,26 @@ document.addEventListener('sound-init', async () => {
             return;
         }
 
-        /**
-         * @todo Fix multi-sound on some elements (buttons, SVGs etc.)
-         */
+        const target = ui.getClickableTarget(e.target);
+
+        if (target.dataset.soundPlayed) {
+            return;
+        }
 
         hoverSound.play();
+        target.dataset.soundPlayed = true;
+    });
+
+    document.addEventListener('mouseout', function (e) {
+        if (!ui.targetIsClickable(e.target)) {
+            return;
+        }
+
+        const target = ui.getClickableTarget(e.target);
+
+        if (!target.contains(e.relatedTarget)) {
+            delete target.dataset.soundPlayed;
+        }
     });
 });
 
