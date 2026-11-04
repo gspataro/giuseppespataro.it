@@ -18,7 +18,7 @@
 {% block main %}
     <div class="py-5xl">
 
-        <div class="grid grid-cols-1 gap-2xl tablet-v:grid-cols-2 tablet-v:gap-x-xs tablet-h:grid-cols-3 laptop-sm:gap-x-sm laptop-sm:gap-y-2xl">
+        <div class="grid grid-cols-[repeat(auto-fit,minmax(min(280px,100%),1fr))] gap-x-sm gap-y-2xl">
             {%for post in archive.loop%}
                 {%include './components/article/card.twig' with {post: post} only%}
             {%endfor%}
