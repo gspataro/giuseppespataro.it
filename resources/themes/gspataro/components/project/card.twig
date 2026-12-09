@@ -1,6 +1,6 @@
 <article {{ html_attributes(attributes ?? {}) }}>
     {%if post.metadata.thumbnail%}
-        <figure class="mb-xs relative group">
+        <figure class="mb-sm relative group">
             <a href="{{ url(post.id) }}">
                 {{ image('/' ~ post.metadata.thumbnail.src, 'thumbnail', {
                     alt: post.metadata.thumbnail.alt,
@@ -13,6 +13,12 @@
         </figure>
     {%endif%}
     <header>
+        {%include './components/project/categories.twig' with {
+            categories: related('projects_cats'),
+            attributes: {
+                class: "mb-2xs"
+            }
+        }%}
         <h1 class="h5 mb-3xs">
             <a href="{{ url(post.id) }}" class="text-current no-underline hover:underline">
                 {{ post.metadata.name }}
