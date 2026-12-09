@@ -1,31 +1,25 @@
-<article {{html_attributes(
-    {
-        class: 'group',
-        'data-style': style ?? 'pianoforte'
-    },
-    attributes ?? {}
-)}}>
-    {%if related('projects_cats')%}
-        {%include './components/article/categories.twig' with {
-            categories: related('projects_cats'),
-            attributes: {
-                class: 'mb-2xs'
-            }
-        } only%}
-    {%endif%}
-    <header class="mb-3xs">
-        <{{heading_type ?? 'h5'}}>
-            <a href="{{url(post.id)}}" class="text-thunder-900 no-underline">
-                {{post.metadata.name}}
+<article {{ html_attributes(attributes ?? {}) }}>
+    {%if post.metadata.thumbnail%}
+        <figure class="mb-xs relative group">
+            <a href="{{ url(post.id) }}">
+                {{ image('/' ~ post.metadata.thumbnail.src, 'thumbnail', {
+                    alt: post.metadata.thumbnail.alt,
+                    class: "w-full aspect-video object-cover object-center rounded-xl"
+                }) }}
+                {{ image('/' ~ post.metadata.thumbnail.src, 'thumbnail', {
+                    class: "w-full opacity-0 duration-300 aspect-video object-cover object-center rounded-xl absolute inset-0 -z-1 blur-xl group-hover:opacity-80"
+                }) }}
             </a>
-        </{{heading_type ?? 'h5'}}>
-    </header>
-    {%if post.metadata.description%}
-        <p class="line-clamp-1 mb-xs">
-            {{post.metadata.description}}
-        </p>
+        </figure>
     {%endif%}
-    <a href="{{url(post.id)}}" class="cta ">
-        Scopri di più
-    </a>
+    <header>
+        <h1 class="h5 mb-3xs">
+            <a href="{{ url(post.id) }}" class="text-current no-underline hover:underline">
+                {{ post.metadata.name }}
+            </a>
+        </h1>
+        <p>
+            {{ post.metadata.description }}
+        </p>
+    </header>
 </article>
