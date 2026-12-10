@@ -2,7 +2,7 @@
     {%if post.metadata.thumbnail%}
         <figure class="mb-sm relative group">
             <a href="{{ url(post.id) }}">
-                {{ image('/' ~ post.metadata.thumbnail.src, 'thumbnail', {
+                {{ image('/' ~ post.metadata.thumbnail.src, 'medium', {
                     alt: post.metadata.thumbnail.alt,
                     class: "w-full aspect-video object-cover object-center rounded-xl"
                 }) }}
