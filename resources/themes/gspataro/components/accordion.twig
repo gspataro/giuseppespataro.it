@@ -6,9 +6,11 @@
                 <h3 class="accordion-toggle">
                     {{item.title}}
                 </h3>
-                <a href="#" class="rotate-180 accordion-arrow">
-                    {{icon('chevron-up', 38)}}
-                </a>
+                <button class="rotate-180 accordion-arrow">
+                    {{icon('chevron-up', 38, attributes: {
+                        "aria-label": "Apri/chiudi elemento"
+                    })}}
+                </button>
                 <div class="mt-4xs row-start-2 col-start-1 col-span-2 text-thunder-600 accordion-toggle tablet-v:col-span-1">
                     {{item.subtitle}}
                 </div>
