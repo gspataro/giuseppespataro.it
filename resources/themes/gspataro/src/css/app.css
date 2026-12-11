@@ -25,6 +25,8 @@
         --bg-pattern-light: url("../images/pattern-light.svg");
 
         --container-mobile-width: 100%;
+        --container-tablet-v-width: 48rem;
+        --container-tablet-h-width: 62rem;
         --container-desktop-width: 75rem;
     }
 

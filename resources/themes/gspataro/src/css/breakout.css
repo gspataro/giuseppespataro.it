@@ -5,7 +5,7 @@
      */
 
     .breakout {
-        --breakout-padding-x: minmax(theme(--spacing-xs), 1fr);
+        --breakout-padding-x: minmax(theme(--spacing-2xs), 1fr);
         --breakout-col: minmax(0, var(--container-mobile-width));
 
         display: grid;
@@ -14,14 +14,23 @@
             var(--breakout-col)
             var(--breakout-padding-x);
 
+        @media (width >= theme(--breakpoint-tablet-v)) {
+            --breakout-padding-x: minmax(theme(--spacing-xs), 1fr);
+            --breakout-col: minmax(0, var(--container-tablet-v-width));
+        }
+
         @media (width >= theme(--breakpoint-tablet-h)) {
             --breakout-padding-x: minmax(theme(--spacing-md), 1fr);
-            --breakout-col: minmax(0, calc(var(--container-desktop-width) / 2));
+            --breakout-col: minmax(0, calc(var(--container-tablet-h-width) / 2 - theme(--spacing-md)));
 
             grid-template-columns:
                 var(--breakout-padding-x)
                 repeat(2, var(--breakout-col))
                 var(--breakout-padding-x);
+        }
+
+        @media (width >= theme(--breakpoint-laptop-lg)) {
+            --breakout-col: minmax(0, calc(var(--container-desktop-width) / 2 - theme(--spacing-md)));
         }
 
         .breakout-col:first-child,
