@@ -12,21 +12,17 @@
 {% block main %}
     <article class="max-w-200 mx-auto pt-2xl pb-5xl">
         <header class="mb-sm">
-            {% if post.metadata.categories %}
-                <div class="flex items-center gap-2xs mb-2xs">
-                    <a href="{{ url('projects') }}" class="cta cta-inverted cta-inline">
-                        Progetti
-                    </a>
-                    <div class="font-normal">
-                        /
-                    </div>
-                    {%include './components/project/categories.twig' with {
-                        categories: related('projects_cats')
-                    }%}
-                </div>
-            {%endif%}
             <div class="flex items-center">
                 <h1 class="flex-1">{{ post.metadata.name }}</h1>
+            </div>
+            <div class="mt-sm mb-lg">
+                {% include './components/project/meta.twig' with {
+                    meta: {
+                        'Cliente': post.metadata.customer,
+                        'Tipologia': related('projects_cats') ? include('./components/project/categories.twig', {categories: related('projects_cats')}) ?? null,
+                        'Links': post.metadata.links ? include('./components/project/links.twig', {links: post.metadata.links}) ?? null
+                    }
+                } only %}
             </div>
         </header>
         {%if post.metadata.thumbnail%}
