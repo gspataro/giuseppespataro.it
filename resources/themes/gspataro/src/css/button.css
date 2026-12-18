@@ -1,0 +1,35 @@
+@layer components {
+
+    .btn {
+        --arrow: url('data:image/svg+xml,<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 12H20M13 19L20 12L13 5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="%23141414"/></svg>');
+
+        @apply
+            relative
+            inline-flex
+            items-center
+            gap-2xs
+            p-3xs
+            pl-xs
+            rounded-full
+            bg-thunder-800
+            text-ivory-100
+            text-lg
+            no-underline
+            before:absolute
+            before:right-3
+            before:bg-thunder-900
+            before:w-6
+            before:h-6
+            before:mask-(--arrow)
+            before:mask-no-repeat
+            before:mask-size-[100%]
+            after:w-8
+            after:h-8
+            after:bg-ivory-100
+            after:rounded-full
+            hover:bg-thunder-600
+            active:bg-thunder-400
+            transition-all
+            duration-200;
+    }
+}

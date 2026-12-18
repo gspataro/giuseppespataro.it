@@ -5,7 +5,7 @@ BUILD_COMMAND="build"
 
 if [ "$1" == "stage" ]; then
     ENV_FILE=".env.stage"
-    BUILD_COMMAND="build --base-url=''"
+    BUILD_COMMAND="build --base-url='https://stage.giuseppespataro.it'"
 fi
 
 if [ ! -f "$ENV_FILE" ]; then

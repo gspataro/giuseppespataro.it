@@ -69,7 +69,7 @@
 <div class="flex-1 flex tablet-h:flex-col tablet-h:grow-0">
     <!-- CONTROLS -->
     <div class="
-        bg-thunder-darkest
+        bg-thunder-900
         flex
         flex-col-reverse
         items-center
@@ -82,7 +82,7 @@
         tablet-h:rounded-bl-none
         tablet-h:rounded-t-xl
         tablet-h:flex-row">
-        <a href="#" id="keyboard-mute" class="group text-ivory-lightest" data-muted="true">
+        <a href="#" id="keyboard-mute" class="group text-ivory-100" data-muted="true">
             {{icon('volume', '26', label: 'Attiva audio pianoforte', attributes: {
                 'class': 'group-data-[muted=true]:hidden'
             })}}
@@ -90,7 +90,7 @@
                 'class': 'group-data-[muted=false]:hidden'
             })}}
         </a>
-        <a href="#" id="hero-keyboard-close" class="text-ivory-lightest">
+        <a href="#" id="hero-keyboard-close" class="text-ivory-100">
             {{icon('close', '26', label: 'Chiudi pianoforte virtuale')}}
         </a>
     </div>
@@ -109,8 +109,8 @@
         <!-- WHITE KEY {{key.name}} -->
         <div class="
             flex-1
-            bg-ivory-lightest
-            border-ivory-dark
+            bg-ivory-100
+            border-ivory-300
             border-b
             border-r
             first:rounded-br-3xl
@@ -127,7 +127,7 @@
             {%if key.sharp%}
                 <!-- BLACK KEY {{key.sharp.name}} -->
                 <div class="
-                    bg-thunder-dark
+                    bg-thunder-900
                     rounded-r-lg
                     w-2/3
                     h-1/2
@@ -142,7 +142,7 @@
                     tablet-h:top-0
                     tablet-h:-right-[calc(25%+0.5px)]
                     tablet-h:left-auto
-                    data-[pressed=true]:bg-thunder
+                    data-[pressed=true]:bg-thunder-700
                     key" data-name="{{key.sharp.name}}" data-frequency="{{key.sharp.frequency}}" data-shortcut="{{key.sharp.shortcut}}"></div>
                 <!-- END BLACK KEY {{key.sharp.name}} -->
             {%endif%}

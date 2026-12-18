@@ -1,0 +1,80 @@
+@layer components {
+
+    .prose {
+        @apply text-lg;
+
+        h1, h2, h3, h4, h5 {
+            @apply
+                mt-md
+                mb-xs
+                first:mt-0
+                last:mb-0;
+
+            .heading-permalink {
+                @apply invisible;
+            }
+        }
+
+        figure {
+            @apply
+                my-2xs
+                first:mt-0
+                last:mb-0;
+
+            img {
+                @apply inline;
+            }
+
+            figcaption {
+                @apply italic;
+            }
+        }
+
+        .table-of-contents {
+            @apply
+                my-md
+                first:mt-0
+                last:mb-0;
+        }
+
+        .player {
+            @apply
+                my-md
+                first:mt-0
+                last:mb-0;
+        }
+
+        p {
+            @apply
+                my-2xs
+                first:mt-0
+                last:mt-0;
+        }
+
+        ul, ol {
+            @apply
+                my-3xs
+                pl-8
+                list-disc
+                first:mt-0
+                last:mt-0;
+
+            ul, ol {
+                @apply my-0;
+            }
+        }
+
+        ol {
+            @apply list-decimal;
+        }
+
+        blockquote {
+            @apply
+                pl-4
+                border-l-2
+                border-solid
+                border-thunder-900
+                italic;
+        }
+    }
+}

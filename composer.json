@@ -10,7 +10,7 @@
         }
     ],
     "require": {
-        "gspataro/orchestra": "^2.0"
+        "gspataro/orchestra": "^2.1"
     },
     "scripts": {
         "build": "php solista build",

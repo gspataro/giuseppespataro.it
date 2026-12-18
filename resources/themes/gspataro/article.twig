@@ -16,7 +16,7 @@
 }%}
 {%extends "./layout/default.twig"%}
 {%block main%}
-    <article class="max-w-200 mx-auto">
+    <article class="max-w-200 mx-auto pt-2xl pb-5xl">
         <header class="mb-sm">
             {%if post.metadata.categories%}
                 <div class="flex items-center gap-2xs mb-2xs">
@@ -47,9 +47,7 @@
             <figure class="mb-lg">
                 {{image('/' ~ post.metadata.thumbnail.src, 'large', {
                     alt: post.metadata.thumbnail.alt,
-                    class: 'max-w-full',
-                    width: 900,
-                    height: 900
+                    class: 'max-w-full'
                 })}}
                 {%if post.metadata.thumbnail.caption%}
                     <figcaption class="mt-3xs">

@@ -1,33 +1,35 @@
-{%set page = {
-    'title': 'Blog',
-    'id': 'blog',
-    'layout': {
-        'fluid': false,
-        'breadcrumb': {
-            'index': 'Home',
-            '': 'Blog'
+{% set page = {
+    "title": "Blog",
+    "id": "blog",
+    "heading": {
+        "title": "Blog",
+        "description": "Qui condivido riflessioni, spunti e approfondimenti sui tre ambiti che animano il mio lavoro: musica, didattica e tecnologia.",
+        "attributes": {
+            "class": "!bg-brass-50 !text-brass-900"
         }
+    },
+    "layout": {
+        "floatingHeader": true
     }
-}%}
-{%extends "./layout/default.twig"%}
-{%block main%}
-    <div class="prose mb-2xl tablet-v:w-2/3 tablet-h:w-1/2">
-        <h1>
-            Blog
-        </h1>
-        <p>
-            Qui condivido riflessioni, spunti e approfondimenti sui tre ambiti che animano il mio lavoro: musica, didattica e tecnologia. Idee pratiche, consigli e prospettive per chi ama esplorare e imparare.
-        </p>
+} %}
+
+{% extends "./layout/default.twig" %}
+
+{% block main %}
+    <div class="py-5xl">
+
+        <div class="grid grid-cols-[repeat(auto-fit,minmax(min(280px,100%),1fr))] gap-x-sm gap-y-2xl">
+            {%for post in archive.loop%}
+                {%include './components/article/card.twig' with {post: post} only%}
+            {%endfor%}
+        </div>
+
+        {%include './components/pagination.twig' with {
+            archive: archive,
+            attributes: {
+                class: 'mt-3xl'
+            }
+        } only%}
+
     </div>
-    <div class="grid grid-cols-1 gap-lg tablet-v:gap-x-xs tablet-v:grid-cols-2 tablet-h:grid-cols-3 laptop-sm:gap-x-lg laptop-sm:gap-y-xl">
-        {%for post in archive.loop%}
-            {%include './components/article/card.twig' with {post: post} only%}
-        {%endfor%}
-    </div>
-    {%include './components/pagination.twig' with {
-        archive: archive,
-        attributes: {
-            class: 'mt-2xl'
-        }
-    } only%}
-{%endblock%}
+{% endblock %}

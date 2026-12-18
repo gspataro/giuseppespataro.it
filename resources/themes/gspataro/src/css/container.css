@@ -1,0 +1,10 @@
+@utility container {
+    @apply
+        mx-auto
+        px-2xs
+        tablet-v:max-w-192
+        tablet-v:px-xs
+        tablet-h:max-w-248
+        tablet-h:px-sm
+        laptop-lg:max-w-300;
+}

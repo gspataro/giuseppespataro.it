@@ -1,199 +1,67 @@
-export function initSynth() {
-    const maxGain = 1;
-    const muteControl = document.getElementById('keyboard-mute');
-    const keyboard = document.getElementById('keyboard');
-    const keys = keyboard.getElementsByClassName('key');
+import sound from './sound';
 
-    const audioContext = new AudioContext();
-    audioContext.suspend();
-    const oscList = [];
+const semitonesFromC = {"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11};
+const accidentsSemitones = {"#": 1, "b": -1};
+const pattern = /^([A-Ga-g])([#♯b♭]*)(-?\d+)$/;
 
-    // Setup gain node
-    const mainGainNode = audioContext.createGain();
+const synth = {
+    initialized: false,
+    waveForm: null,
+    oscillators: [],
+    diapason: 440,
+    init: function () {
+        const waveSine = new Float32Array([0, 0, 0, 0, 0, 0, 0, 0]);
+        const waveCosine = new Float32Array([0, 0.5, 0, 0.25, 0, 0.125, 0, 0.0625]);
+        this.waveForm = sound.context.createPeriodicWave(waveSine, waveCosine);
 
-    mainGainNode.connect(audioContext.destination);
-    mainGainNode.gain.value = maxGain;
-
-    mainGainNode.gain.setValueAtTime(0, audioContext.currentTime);
-    mainGainNode.gain.linearRampToValueAtTime(0.2, audioContext.currentTime + 0.5);
-
-    // Prepare wave form
-    const sineTerms = new Float32Array([0, 0, 0, 0, 0, 0, 0, 0]);
-    const cosineTerms = new Float32Array([0, 0.5, 0, 0.25, 0, 0.125, 0, 0.0625]);
-    const waveForm = audioContext.createPeriodicWave(cosineTerms, sineTerms);
-
-    // Secret combination
-    const correctCombination = ['C4', 'D#4', 'G4', 'B4'];
-    let currentCombination = [];
-
-    // Prevent drag
-    let currentClickedKey = null;
-
-    /**
-     * Listen to mute control
-     */
-
-    muteControl.addEventListener('click', function (e) {
-        e.preventDefault();
-
-        if (muteControl.dataset.muted === 'false') {
-            audioContext.suspend();
-            muteControl.dataset.muted = 'true';
-
-            muteControl.getElementsByClassName('')
-
-            return;
+        this.initialized = true;
+    },
+    playTone: function (frequency) {
+        if (!this.initialized) {
+            return null;
         }
 
-        audioContext.resume();
-        muteControl.dataset.muted = 'false';
-    });
+        const oscillator = sound.context.createOscillator();
+        oscillator.connect(sound.gainNode);
 
-    /**
-     * Try combination
-     *
-     * @param note
-     * @return void
-     */
-
-    function tryCombination(note) {
-        let position = currentCombination.length;
-
-        if (note !== correctCombination[position]) {
-            currentCombination = [];
-            return;
-        }
-
-        currentCombination.push(note);
-
-        if (currentCombination.length === correctCombination.length) {
-            setInterval(() => window.location.replace('/darkside'), 500);
-        }
-    }
-
-    /**
-     * Play a tone
-     *
-     * @param frequency
-     * @return void
-     */
-
-    function playTone(frequency)
-    {
-        const oscillator = audioContext.createOscillator();
-        oscillator.connect(mainGainNode);
-
-        mainGainNode.gain.value = maxGain / oscList.length;
-
-        oscillator.setPeriodicWave(waveForm);
+        oscillator.setPeriodicWave(this.waveForm);
         oscillator.frequency.value = frequency;
         oscillator.start();
 
         return oscillator;
-    }
+    },
+    getFrequency: function (note) {
+        const match = pattern.exec(note.trim());
 
-    /**
-     * Note pressed
-     *
-     * @param key
-     * @return void
-     */
-
-    function pressNote(key)
-    {
-        if (!key.dataset.pressed) {
-            oscList[key.dataset['name']] = playTone(key.dataset.frequency);
-            key.dataset.pressed = true;
-            tryCombination(key.dataset['name']);
-        }
-    }
-
-    /**
-     * Note realeased
-     *
-     * @param key
-     * @return void
-     */
-
-    function releaseNote(key)
-    {
-        if (key.dataset && key.dataset.pressed) {
-            if (oscList[key.dataset['name']]) {
-                oscList[key.dataset['name']].stop();
-                delete oscList[key.dataset['name']];
-                delete key.dataset.pressed;
-            }
-        }
-    }
-
-    /**
-     * Click press note
-     *
-     * @param e
-     * @return void
-     */
-
-    function clickPressNote(e) {
-        if (e.buttons & 1) {
-            e.stopPropagation();
-
-            if (currentClickedKey !== null && e.target !== currentClickedKey) {
-                releaseNote(currentClickedKey);
-            }
-
-            currentClickedKey = e.target;
-            pressNote(e.target);
-        }
-    }
-
-    /**
-     * Click release note
-     *
-     * @param e
-     * @return void
-     */
-
-    function clickReleaseNote(e) {
-        releaseNote(e.target);
-    }
-
-    for (let i = 0; i < 9; i++) {
-        oscList[i] = {};
-    }
-
-    // Register events for each note
-    for (const key of keys) {
-        key.addEventListener('mousedown', clickPressNote, false);
-        key.addEventListener('mouseup', clickReleaseNote, false);
-        key.addEventListener('mouseover', clickPressNote, false);
-        key.addEventListener('mouseleave', clickReleaseNote, false);
-
-        key.addEventListener('touchstart', function (e) {
-            pressNote(e.target);
-        }, false);
-        key.addEventListener('touchend', function (e) {
-            releaseNote(e.target);
-        }, false);
-    }
-
-    // Listen for key presses
-    window.addEventListener('keydown', function (e) {
-        const key = keyboard.querySelector('.key[data-shortcut="' + e.key + '"');
-
-        if (!key) {
+        if (!match) {
             return;
         }
 
-        pressNote(key);
-    }, false);
+        const [, name, accidents, octaveNumber] = match;
 
-    window.addEventListener('keyup', function (e) {
-        const key = keyboard.querySelector('.key[data-shortcut=' + e.key);
+        let semitones = semitonesFromC[name.toUpperCase()];
 
-        if (!key) {
-            return;
+        for (const accident of accidents) {
+            semitones += accidentsSemitones[accident];
         }
 
-        releaseNote(key);
-    });
-};
+        const octave = parseInt(octaveNumber, 10);
+
+        const midi = 12 * (octave + 1) + semitones;
+
+        return this.diapason * Math.pow(2, (midi - 69) / 12);
+    },
+    playNote: function (note) {
+        if (!this.initialized) {
+            return null;
+        }
+
+        return this.playTone(this.getFrequency(note));
+    }
+}
+
+document.addEventListener('sound-init', () => {
+    synth.init();
+});
+
+export default synth;

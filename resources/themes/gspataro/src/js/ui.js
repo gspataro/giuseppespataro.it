@@ -1,106 +1,65 @@
-document.addEventListener('DOMContentLoaded', function () {
-    initHeader();
+import sound from "./sound";
 
-    function initHeader()
-    {
-        const header = document.getElementById('header');
-        const navbarToggler = document.getElementById('navbar-toggle');
+import hoverSoundFile from "../audio/hover.flac";
 
-        if (!header || !navbarToggler) {
-            return;
-        }
-
-        navbarToggler.onclick = function (e) {
-            e.preventDefault();
-
-            if (header.dataset.open === 'false') {
-                header.dataset.open = 'true';
-                document.body.classList.add('hamburger-open');
-            } else {
-                header.dataset.open = 'false';
-                document.body.classList.remove('hamburger-open');
-            }
-        };
+const ui = {
+    isTouch: true,
+    clickableTargets: ['a', 'button', 'label'],
+    uiChangeEvent: new CustomEvent('ui-change'),
+    targetIsClickable: function (target) {
+        return target.closest(this.clickableTargets.join(',')) !== null;
+    },
+    getClickableTarget: function (target) {
+        return target.closest(this.clickableTargets.join(','));
     }
+};
 
-    const customCursor = document.createElement('div');
-    customCursor.style.display = 'none';
-    customCursor.classList.add('cursor');
-    document.body.append(customCursor);
+document.addEventListener('touchstart', function () {
+    ui.isTouch = true;
+    document.dispatchEvent(ui.uiChangeEvent);
+}, {
+    passive: true
+});
 
-    let isTouch = false;
+document.addEventListener('mousemove', function () {
+    ui.isTouch = false;
+    document.dispatchEvent(ui.uiChangeEvent);
+});
 
-    document.addEventListener('touchstart', function (e) {
-        isTouch = true;
-
-        customCursor.style.display = 'none';
-    }, {
-        passive: true
-    });
-
-    document.addEventListener('mousemove', function (e) {
-        isTouch = false;
-    });
-
-    document.addEventListener('pointermove', function (e) {
-        if (isTouch) {
-            return;
-        }
-
-        const xpos = e.clientX - (customCursor.clientWidth / 2);
-        const ypos = e.clientY - (customCursor.clientHeight / 2);
-
-        customCursor.style.display = 'block';
-
-        customCursor.style.top = ypos + 'px';
-        customCursor.style.left = xpos + 'px';
-    });
+document.addEventListener('sound-init', async () => {
+    const hoverSound = await sound.audioFromUrl(hoverSoundFile);
+    hoverSound.setVolume(0.1);
 
     document.addEventListener('mouseover', function (e) {
-        if (isTouch) {
+        if (ui.isTouch) {
             return;
         }
 
-        if (
-            e.target.tagName.toLowerCase() !== 'a' &&
-            e.target.closest('a') === null &&
-            e.target.tagName.toLowerCase() !== 'button' &&
-            e.target.closest('button') === null) {
+        if (!ui.targetIsClickable(e.target)) {
             return;
         }
 
-        customCursor.classList.add('hover');
+        const target = ui.getClickableTarget(e.target);
+
+        if (target.dataset.soundPlayed) {
+            return;
+        }
+
+        hoverSound.play();
+        target.dataset.soundPlayed = true;
     });
 
     document.addEventListener('mouseout', function (e) {
-        if (isTouch) {
+        if (!ui.targetIsClickable(e.target)) {
             return;
         }
 
-        if (
-            e.target.tagName.toLowerCase() !== 'a' &&
-            e.target.closest('a') === null &&
-            e.target.tagName.toLowerCase() !== 'button' &&
-            e.target.closest('button') === null) {
-            return;
+        const target = ui.getClickableTarget(e.target);
+
+        if (!target.contains(e.relatedTarget)) {
+            delete target.dataset.soundPlayed;
         }
-
-        customCursor.classList.remove('hover');
-    });
-
-    document.addEventListener('mousedown', function () {
-        if (isTouch) {
-            return;
-        }
-
-        customCursor.classList.add('click');
-    });
-
-    document.addEventListener('mouseup', function () {
-        if (isTouch) {
-            return;
-        }
-
-        customCursor.classList.remove('click');
     });
 });
+
+export default ui;
